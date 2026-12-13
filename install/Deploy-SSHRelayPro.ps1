@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
   一键下载并部署 SSH Relay Pro 5.4（Windows x64 自包含整合包）。
