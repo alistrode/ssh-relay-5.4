@@ -1,0 +1,55 @@
+﻿{
+  "package": "SSHRelayPro-5.4-win32-x64.zip",
+  "version": "5.4",
+  "platform": "win32",
+  "architecture": "x64",
+  "sha256": "5158f71638fa6ba631252311ba7214f565d42a78a49459208f8ad0be988e5512",
+  "bytes": 194814883,
+  "builtAt": "2026-12-13T12:39:14Z",
+  "buildHost": {
+    "os": "Windows",
+    "node": "22.24.0",
+    "electron": "44.8.0 (official zip, sha256 1c9319bab793492715f7668e0be0e6a30bf2a8577275e40035bd33601bf6f573)",
+    "winsw": "2.12.0",
+    "builder": "scripts/package-integrated.py --platform win32"
+  },
+  "contents": {
+    "runtime": "Electron 44.8.0 renamed to SSHRelayPro.exe at package root",
+    "application": "resources/app (src, desktop, launchers, profiles, scripts, package.json, production node_modules)",
+    "serviceHost": "vendor/WinSW-x64.exe (inside resources/app/vendor)",
+    "launchers": ["Start.cmd", "Restart.cmd", "Install-Services.cmd", "Uninstall-Services.cmd", "MCP.cmd", "CLI.cmd", "Generate-MCP.cmd"],
+    "manifest": "PACKAGE.json"
+  },
+  "verification": [
+    {
+      "name": "runtime-checksum",
+      "detail": "Electron zip SHA256 matches assets/pro-runtime-inputs.json pin",
+      "result": "pass"
+    },
+    {
+      "name": "package-integrity",
+      "detail": "zip SHA256 recorded here and in SSHRelayPro-5.4-win32-x64.zip.sha256",
+      "result": "pass"
+    },
+    {
+      "name": "packaged-boot",
+      "detail": "SSHRelayPro.exe --observe-only --no-shortcuts --diagnostic-check --profile-dir <isolated> exits 0 and writes gui-status.json / observer.png",
+      "result": "pass"
+    },
+    {
+      "name": "ui-smoke",
+      "detail": "SSHRelayPro.exe --ui-smoke --no-shortcuts --profile-dir <isolated>; pairing code creation verified, clipboard copy assertion failed on the build host because another process held the shared clipboard",
+      "result": "partial"
+    },
+    {
+      "name": "source-hash-manifest",
+      "detail": "PACKAGE.json lists SHA256 for every src/desktop/launchers/scripts/profiles/assets file",
+      "result": "pass"
+    }
+  ],
+  "notes": [
+    "No credentials, pairing codes, device keys, logs or private profiles are included.",
+    "runtime_image_label exitCode 5 is a non-fatal icon label metadata warning.",
+    "The package is Windows x64 only; Linux builds use the same script with the Linux Electron zip."
+  ]
+}

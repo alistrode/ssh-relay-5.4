@@ -1,0 +1,13 @@
+# 打包产物走 Git LFS；文本文件保持可读差异。
+*.cmd text eol=crlf
+*.sh text eol=lf
+*.ps1 text eol=crlf
+*.py text eol=lf
+
+packages/5.4/*.zip filter=lfs diff=lfs merge=lfs -text
+packages/5.4/*.tar.gz filter=lfs diff=lfs merge=lfs -text
+
+*.png binary
+*.ico binary
+*.otf binary
+*.svg text eol=lf

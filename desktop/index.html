@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SSH Relay Pro</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <span class="mark">›_</span>
+      <div>
+        <h1>SSH Relay Pro <small>5.4</small></h1>
+        <p>一个程序 · 双向连接 · 各自独立</p>
+      </div>
+      <span id="refreshState">正在读取后台状态</span>
+    </header>
+    <main>
+      <section>
+        <div class="section-heading"><h2>连接其他电脑 <span id="nearCount">0 / 5 台</span></h2>
+          <button id="nearToggle" class="secondary">启用连接</button></div>
+        <p id="nearState" class="muted">正在读取状态</p>
+        <div id="nearControls">
+        <form id="pair">
+          <label for="code">输入远端显示的配对码</label>
+          <div class="row">
+            <input
+              id="code"
+              placeholder="XXXXXXXXXX-XXXXXXXXXX"
+              autocomplete="off"
+              spellcheck="false"
+              maxlength="30"
+            /><button id="pairButton">配对并记住</button>
+          </div>
+        </form>
+        <div id="devices" class="devices"></div>
+        <button id="retry" class="secondary">立即重试所有已启用电脑</button>
+        </div>
+      </section>
+      <section>
+        <h2>允许其他电脑连接本机 <span id="farCount">0 / 5 台</span></h2>
+        <div class="row">
+          <span id="farState">正在启动</span
+          ><button id="farToggle" class="secondary">允许连接本机</button>
+        </div>
+        <p class="muted">
+          最多允许五台已授权电脑同时操作，无需切换控制权。断开某台仅影响该连接。
+        </p>
+        <div id="farControls">
+        <button id="offer">生成配对码（24 小时）</button>
+        <div id="pairCode" class="pair-code"></div>
+        <button id="copyCode" class="secondary">复制配对码</button>
+        <div id="authorized"></div>
+        </div>
+      </section>
+      <section>
+        <h2>启动与后台</h2>
+        <div class="row"><button id="installService" disabled>正在读取后台设置</button>
+          <span id="serviceStatus" class="muted">正在检查后台服务</span></div>
+        <p class="muted">Windows 首次安装需确认一次 UAC，之后界面与后台自动复用服务，无需每次确认。服务使用 SYSTEM 账户执行操作；两项功能开关分别保存，关闭功能不会删除配对。</p>
+        <div class="row">
+          <label><input type="checkbox" id="autoStart" disabled /> 自动启动</label
+          ><select id="startMode" disabled>
+            <option value="login">登录后启动界面与后台</option>
+            <option value="boot">管理员后台服务，登录后显示界面</option></select
+          ><button id="saveStartup" class="secondary" disabled>应用设置</button>
+        </div>
+        <p id="startupStatus" class="muted">正在核对系统实际设置</p>
+        <p class="muted">
+          关闭窗口后保持后台连接。可从托盘重新打开，或明确停止本版本后台。
+        </p>
+      </section>
+      <details id="logPanel">
+        <summary>连接日志（点击展开）</summary>
+        <div class="row">
+          <h2>连接日志</h2>
+          <button id="clearLogs" class="secondary">手动清理日志</button>
+          <button id="export" class="secondary">导出脱敏日志</button>
+        </div>
+        <pre id="logs"></pre>
+      </details>
+      <p id="message" role="status"></p>
+    </main>
+    <script src="renderer.js"></script>
+  </body>
+</html>
+
